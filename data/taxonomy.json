@@ -66,6 +66,24 @@
     { "id": "simulation", "label": "Simulation / modelling" },
     { "id": "ann-training", "label": "ANN training and analysis" }
   ],
+  "efforts": [
+    { "id": "months", "label": "Under a year", "order": 1, "blurb": "Existing methods and existing or public data. One lab, one person, inside a year." },
+    { "id": "project", "label": "One to three years", "order": 2, "blurb": "A PhD or postdoc project. Established methods, but the data has to be collected." },
+    { "id": "programme", "label": "Three years or more", "order": 3, "blurb": "Several labs, a new method, or access that takes years to secure." }
+  ],
+  "requires": [
+    { "id": "none-special", "label": "No special access", "blurb": "Standard lab or desk work. Nothing gating." },
+    { "id": "human-tissue", "label": "Live human tissue", "blurb": "Resected cortex from neurosurgery, with the theatre relationship that implies." },
+    { "id": "human-subjects", "label": "Human participants", "blurb": "Including intracranial recording in patients." },
+    { "id": "nhp", "label": "Non-human primates", "blurb": "Facility, licence and long training timelines." },
+    { "id": "transgenic", "label": "Transgenic lines", "blurb": "Cre lines, reporters or sensors; available but needs a colony." },
+    { "id": "genome-editing", "label": "Germline editing in a non-model species", "blurb": "No established protocol in most organisms." },
+    { "id": "specialist-husbandry", "label": "Specialist husbandry", "blurb": "Non-standard organisms, or non-standard rearing conditions." },
+    { "id": "chronic-implant", "label": "Chronic recording", "blurb": "Stable implants across days to weeks, with the attrition that implies." },
+    { "id": "em-volume", "label": "Volume EM", "blurb": "A large reconstructed volume, or access to a published one." },
+    { "id": "large-compute", "label": "Large compute", "blurb": "Substantial GPU time for model training or simulation." },
+    { "id": "novel-method", "label": "A method that does not exist yet", "blurb": "The test cannot be run until someone builds the technique." }
+  ],
   "statuses": [
     { "id": "open", "label": "Open", "blurb": "Stated, falsifiable, no decisive test reported." },
     { "id": "under-test", "label": "Under test", "blurb": "A lab has publicly registered or begun a decisive test." },

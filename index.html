@@ -78,6 +78,11 @@ article.conj .meta{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;mar
 .id{font:500 12px var(--mono);color:var(--muted)}
 .status{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.07em}
 .card-line{color:var(--muted);font-style:italic;font-size:14px}
+.effort{margin-left:auto;font:500 11.5px var(--body);color:var(--muted);border:1px solid var(--line);
+  border-radius:5px;padding:2px 7px;white-space:nowrap}
+.needs{list-style:none;padding:0;margin:9px 0 0;display:flex;flex-direction:column;gap:5px;
+  font-size:14.5px;color:var(--muted)}
+.needs strong{color:var(--ink);font-weight:600}
 article.conj h2{font-size:18.5px;line-height:1.32;letter-spacing:-.005em;margin:2px 0 9px}
 article.conj h2 a.plain{color:inherit;text-decoration:none}
 article.conj:hover h2 a.plain{text-decoration:underline;text-underline-offset:3px}
@@ -148,8 +153,10 @@ footer p{margin:0 0 7px;max-width:88ch}
 
 <script type="module">
 const $ = (s, r = document) => r.querySelector(s);
-const FACETS = ["domains", "regions", "species", "scales", "modalities"];
-const LABEL = { domains: "Domain", regions: "Brain region", species: "Species", scales: "Scale of organisation", modalities: "Modality" };
+const FACETS = ["domains", "efforts", "requires", "regions", "species", "scales", "modalities"];
+const LABEL = { domains: "Domain", efforts: "Effort to test", requires: "Needs access to",
+                regions: "Brain region", species: "Species", scales: "Scale of organisation",
+                modalities: "Modality" };
 
 let TAX, REFS, CONJ, openId = null;
 const picked = Object.fromEntries(FACETS.map(f => [f, new Set()]));
@@ -199,7 +206,8 @@ function renderList() {
     <article class="conj" tabindex="0" data-id="${c.id}" style="border-left-color:var(--${c.status})">
       <div class="meta"><span class="id">${c.id}</span>
         <span class="status" style="color:var(--${c.status})">${NAMES.statuses.get(c.status)}</span>
-        <span class="card-line">${c.card}</span></div>
+        <span class="card-line">${c.card}</span>
+        <span class="effort" title="${NAMES.efforts.get(c.tractability.effort)} to test">${NAMES.efforts.get(c.tractability.effort)}</span></div>
       <h2><a class="plain" href="#${c.id.toLowerCase()}">${c.title}</a></h2>
       <p class="stake-line">${c.stakes}</p>
       <div class="tags">${tagsFor(c)}</div>
@@ -242,7 +250,13 @@ function openSheet(id, setHash = true) {
     <section><h4>What would prove it wrong</h4><p class="falsifier">${c.falsifier}</p></section>
     <section><h4>Evidence behind it</h4><p>${c.evidence}</p></section>
     <section><h4>A test that would settle it</h4><p>${c.test}</p></section>
-    <section><h4>Classification</h4><div class="facets-grid">${FACETS.map(f =>
+    <section><h4>What it would take</h4>
+      <p><strong>${NAMES.efforts.get(c.tractability.effort)}.</strong>
+         ${TAX.efforts.find(t => t.id === c.tractability.effort).blurb}</p>
+      <ul class="needs">${c.tractability.requires.map(r => {
+        const t = TAX.requires.find(x => x.id === r);
+        return `<li><strong>${t.label}</strong> — ${t.blurb}</li>`; }).join("")}</ul></section>
+    <section><h4>Classification</h4><div class="facets-grid">${FACETS.filter(f => f !== "efforts" && f !== "requires").map(f =>
       `<div><h4>${LABEL[f]}</h4><div class="tags">${c[f].map(t => `<span class="tag${f === "domains" ? " dom" : ""}">${NAMES[f].get(t)}</span>`).join("")}</div></div>`).join("")}</div></section>
     <section><h4>References</h4><ul class="refs">${c.refs.map(refLine).join("")}</ul></section>
     <div class="permalink"><button class="btn small" id="copylink" type="button">Copy link to ${c.id}</button>
@@ -272,6 +286,8 @@ function exportRows(rows) {
     Species: c.species.map(t => NAMES.species.get(t)).join("; "),
     Scales: c.scales.map(t => NAMES.scales.get(t)).join("; "),
     Modalities: c.modalities.map(t => NAMES.modalities.get(t)).join("; "),
+    "Effort to test": NAMES.efforts.get(c.tractability.effort),
+    "Needs access to": c.tractability.requires.map(t => NAMES.requires.get(t)).join("; "),
     References: c.refs.map(p => REFS[p] ? `${REFS[p].first_author} ${REFS[p].year} (PMID ${p})` : p).join("; ")
   }))), { once: true });
 }
@@ -307,6 +323,8 @@ const j = async p => (await fetch(p)).json();
 try {
   const [tax, refs, conj] = await Promise.all([j("data/taxonomy.json"), j("data/references.json"), j("data/conjectures.json")]);
   TAX = tax; REFS = refs.references; CONJ = conj.conjectures;
+  // Tractability is stored nested; flatten it so it filters like any other facet.
+  CONJ.forEach(c => { c.efforts = [c.tractability.effort]; c.requires = c.tractability.requires; });
   NAMES = Object.fromEntries([...FACETS, "statuses"].map(f => [f, names(f)]));
   $("#t-total").textContent = CONJ.length;
   $("#t-refs").textContent = Object.keys(REFS).length;

@@ -70,6 +70,20 @@ def main():
             if len(tags) != len(set(tags)):
                 errors.append(f"{cid}: duplicate terms in {facet}")
 
+        tr = e.get("tractability") or {}
+        if tr.get("effort") not in {t["id"] for t in tax["efforts"]}:
+            errors.append(f"{cid}: tractability.effort {tr.get('effort')!r} not in taxonomy")
+        req = tr.get("requires") or []
+        if not req:
+            errors.append(f"{cid}: tractability.requires is empty "
+                          f"(use 'none-special' if nothing gates the test)")
+        allowed_req = {t["id"] for t in tax["requires"]}
+        for r in req:
+            if r not in allowed_req:
+                errors.append(f"{cid}: tractability.requires term {r!r} not in taxonomy")
+        if "none-special" in req and len(req) > 1:
+            errors.append(f"{cid}: 'none-special' cannot be combined with other requirements")
+
         cited = e.get("refs") or []
         if not cited:
             errors.append(f"{cid}: no references")

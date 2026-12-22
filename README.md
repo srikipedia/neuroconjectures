@@ -32,7 +32,7 @@ detail view carries a copy-link button.
 
 ## Classification
 
-Entries are tagged on five facets at once, so the catalog can be read along any of them. An entry
+Entries are tagged on seven facets at once, so the catalog can be read along any of them. An entry
 may belong to several domains — most interesting ones do.
 
 | Facet | Terms |
@@ -42,6 +42,12 @@ may belong to several domains — most interesting ones do.
 | Species | 10 terms, including cross-species and in silico |
 | Scale of organisation | molecule → synapse → dendrite → neuron → microcircuit → area → network → organism |
 | Modality | 16 terms, from patch clamp to EM connectomics to ANN training |
+| Effort to test | under a year, one to three years, three years or more |
+| Needs access to | 11 terms: live human tissue, non-human primates, transgenic lines, volume EM, large compute, a method that does not exist yet … |
+
+The last two make the catalog answerable to the question a lab actually asks: *what could we start
+on with what we already have?* Filtering to "under a year" leaves the entries that need only
+existing or public data; filtering by access leaves the ones your facility can support.
 
 The controlled vocabularies live in [`data/taxonomy.json`](data/taxonomy.json). Add a term by
 proposing it in a pull request rather than inventing one inline; the validator rejects unknown tags.

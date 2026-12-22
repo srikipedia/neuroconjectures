@@ -45,8 +45,26 @@ conjecture worth cataloguing.
 | `evidence` | What published work motivates it, and what that work actually showed |
 | `falsifier` | The observation that would prove it wrong |
 | `test` | The experiment that would settle it |
+| `tractability` | `{ "effort": …, "requires": […] }` — see below |
 | `domains`, `regions`, `species`, `scales`, `modalities` | Terms from `data/taxonomy.json` only |
 | `refs` | PMIDs present in `data/references.json` |
+
+## Judging tractability
+
+`tractability` exists so a reader can filter the catalog down to what their own lab could start.
+Two parts, both from `data/taxonomy.json`:
+
+- **`effort`** — `months` (existing methods and existing or public data, one person inside a year),
+  `project` (a PhD or postdoc project), or `programme` (several labs, a new method, or access that
+  takes years to secure).
+- **`requires`** — what actually gates the test: live human tissue, non-human primates, transgenic
+  lines, volume EM, large compute, germline editing in a non-model species, a method nobody has
+  built yet. Use `["none-special"]` only when a competent lab could start with standard equipment
+  and no special access; it cannot be combined with other terms.
+
+Rate the test you wrote in `test`, not an idealised version of it. If the decisive experiment needs
+resected human cortex, the entry needs `human-tissue` however many mouse experiments could
+approximate it. Over-optimistic ratings are the fastest way to make this field useless.
 
 ## Citations
 

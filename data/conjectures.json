@@ -33,6 +33,13 @@
       "evidence": "Graded dCaAPs with non-monotonic amplitude tuning were reported in human L2/3 dendrites ex vivo and shown to support an XOR-like classification; human supragranular neurons differ from rodent in h-channel-dependent intrinsic properties; detailed single-neuron models require deep networks to capture cortical I/O.",
       "falsifier": "Dendritic voltage imaging in human cortex in vivo (or in long-term organotypic slices under naturalistic input) showing monotonic, all-or-none dendritic spikes with no dampening regime — or the same dampening regime found in mouse L2/3 under matched recording conditions.",
       "test": "Paired somatic patch and dendritic voltage imaging in resected human cortex under naturalistic synaptic input patterns, with a matched mouse protocol and identical analysis pipeline, preregistered.",
+      "tractability": {
+        "effort": "programme",
+        "requires": [
+          "human-tissue",
+          "novel-method"
+        ]
+      },
       "refs": [
         "31896716",
         "30392798",
@@ -69,6 +76,12 @@
       "evidence": "Trans-synaptic nanocolumns align release machinery to receptor nanoclusters, implying that receptor position relative to release sites matters as much as abundance.",
       "falsifier": "A selective alignment-disrupting perturbation (for example a cleavable trans-synaptic adhesion linker) that leaves quantal amplitude intact, or LTP that proceeds normally with alignment abolished.",
       "test": "Engineered cleavable adhesion molecules combined with live super-resolution imaging and quantal analysis, with receptor counts held constant and verified by single-molecule counting.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic"
+        ]
+      },
       "refs": [
         "27462810"
       ]
@@ -104,6 +117,13 @@
       "evidence": "Plateau potentials induce place fields with a seconds-wide, asymmetric plasticity kernel, a timescale far longer than classical STDP windows.",
       "falsifier": "Normal place field formation rates with plateaus blocked, or a demonstration that place fields form at the same rate when the plasticity kernel is restricted to a tens-of-milliseconds window.",
       "test": "Cell-type-specific suppression of dendritic calcium electrogenesis during novel-environment exploration, with simultaneous population imaging of field formation rates.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic",
+          "chronic-implant"
+        ]
+      },
       "refs": [
         "28883072"
       ]
@@ -138,6 +158,12 @@
       "evidence": "Learning-associated astrocyte ensembles have been reported to regulate memory recall, raising the question of whether their contribution is memory-specific or general.",
       "falsifier": "Silencing tagged astrocyte ensembles impairs recall of unrelated memories equally, indicating a general rather than memory-specific role; or recall deficits that track neuronal engram silencing with the same time course.",
       "test": "Activity-dependent tagging of astrocytes with an inducible silencer, crossed with neuronal engram tagging, tested across delays with two independently learned memories.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic"
+        ]
+      },
       "refs": [
         "39506118"
       ]
@@ -171,6 +197,13 @@
       "evidence": "Octopus neural proteomes are extensively recoded in a temperature-dependent manner, concentrated at synaptic proteins, suggesting a regulatory rather than incidental function.",
       "falsifier": "Edit-locked animals or neurons showing normal synaptic kinetics across the temperature range, which would make recoding a passive consequence of ADAR temperature sensitivity.",
       "test": "Genome editing of the top recoded synaptic sites to unedited-only and edited-mimic codons, followed by synaptic physiology across a temperature ramp.",
+      "tractability": {
+        "effort": "programme",
+        "requires": [
+          "genome-editing",
+          "specialist-husbandry"
+        ]
+      },
       "refs": [
         "37295402"
       ]
@@ -205,6 +238,13 @@
       "evidence": "Dopamine neurons show diverse asymmetric scaling consistent with distributional reinforcement learning, but whether the diversity is fixed or contextual is unresolved.",
       "falsifier": "Chronic recordings showing that a neuron's asymmetry rank reshuffles across sessions or reward contexts, which would make the distributional code a population-level state variable rather than a hard-wired basis.",
       "test": "Chronic high-density recordings of identified dopamine neurons across several reward distributions and weeks, followed by Patch-seq or retrograde anatomy on the same cells.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic",
+          "chronic-implant"
+        ]
+      },
       "refs": [
         "31942076"
       ]
@@ -241,6 +281,13 @@
       "evidence": "Odour representations in piriform cortex and task representations in parietal cortex reorganize over days, while grid-cell population structure is reported to be highly stable; whether these differences reflect plasticity or sampling is unsettled.",
       "falsifier": "Drift rate unchanged by a validated plasticity blockade, or drift that disappears when recording stability and cell-matching are made exact, which would indicate measurement origin.",
       "test": "Chronic recordings in several areas in the same animals, with inducible, area-restricted plasticity blockade and a yoked cell-matching control.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic",
+          "chronic-implant"
+        ]
+      },
       "refs": [
         "34108681",
         "28823559",
@@ -278,6 +325,13 @@
       "evidence": "Population activity of grid cells lies on a torus that persists across environments and sleep, consistent with a continuous attractor, but the causal role of recurrent connectivity has not been tested directly.",
       "falsifier": "Grid scores and toroidal topology degrading together, or topology preserved under substantial recurrent disruption, either of which favours inherited feedforward structure.",
       "test": "Graded, module-targeted optogenetic or chemogenetic suppression of local recurrence during open-field foraging, with topological data analysis of the recorded population.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic",
+          "chronic-implant"
+        ]
+      },
       "refs": [
         "35022611"
       ]
@@ -314,6 +368,13 @@
       "evidence": "Serial EM shows net reduction of synaptic interface area across the sleep period, sparing large synapses, consistent with selective downscaling.",
       "falsifier": "Intact next-day learning with downscaling blocked and sleep preserved, which would make downscaling a consequence of sleep rather than a requirement for subsequent learning.",
       "test": "Inducible interference with the downscaling pathway restricted to the sleep period, with EM or live imaging confirmation of blocked structural change and polysomnography confirming normal sleep.",
+      "tractability": {
+        "effort": "programme",
+        "requires": [
+          "transgenic",
+          "em-volume"
+        ]
+      },
       "refs": [
         "28154076"
       ]
@@ -350,6 +411,12 @@
       "evidence": "Pupil diameter tracks rapid cholinergic and noradrenergic activity in cortex with different temporal relationships, and noradrenaline shows structured dynamics during learned behaviour.",
       "falsifier": "Simultaneous measurement showing the two components have the same sign and magnitude of effect on stimulus information once gain is accounted for.",
       "test": "Dual-colour sensor imaging of acetylcholine and noradrenaline with simultaneous high-density recording, decomposing population coding effects by component.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic"
+        ]
+      },
       "refs": [
         "27824036",
         "35650441",
@@ -389,6 +456,12 @@
       "evidence": "In larval zebrafish, radial astrocytes accumulate evidence of unsuccessful swimming and drive passivity, establishing the computation but not its generality.",
       "falsifier": "Astrocytic signals in mouse that lag rather than lead disengagement, or that are fully explained by co-recorded noradrenergic input, leaving no independent integrator.",
       "test": "Simultaneous astrocyte and neuronal imaging during an effort-based task with unpredictable failure, combined with astrocyte-specific activation and silencing timed to pre-disengagement epochs.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic"
+        ]
+      },
       "refs": [
         "31230713"
       ]
@@ -425,6 +498,13 @@
       "evidence": "Direct measurement of signal propagation revealed functional connections not predicted by anatomy, and a separately mapped neuropeptidergic connectome provides a candidate substrate.",
       "falsifier": "Functional connections unexplained by synapses showing no enrichment for matched neuropeptide–receptor pairs, or a purely synaptic model with realistic dynamics accounting for propagation as well as the combined model.",
       "test": "Systematic single-neuron optogenetic stimulation with whole-brain readout in wild-type and neuropeptide-processing mutants, scored against both connectome models.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic",
+          "specialist-husbandry"
+        ]
+      },
       "refs": [
         "37914938",
         "37935195"
@@ -464,6 +544,13 @@
       "evidence": "Connectome-constrained networks predicted neural activity across the fly visual system with minimal tuning; adult fly and mammalian connectomes now make the comparison feasible.",
       "falsifier": "A connectome-only mammalian model reaching parity with cell-type-informed models, or the fly result failing to replicate on an independent dataset.",
       "test": "Build matched pipelines for fly and mouse visual connectome volumes, with ablation of each class of biophysical prior, scored against held-out physiology.",
+      "tractability": {
+        "effort": "programme",
+        "requires": [
+          "em-volume",
+          "large-compute"
+        ]
+      },
       "refs": [
         "39261740",
         "39358518",
@@ -503,6 +590,13 @@
       "evidence": "Burst-dependent plasticity rules can coordinate learning in hierarchical circuits in simulation, and apical dendrites receive the top-down input such a scheme requires.",
       "falsifier": "Burst manipulation changing overall activity without directionally biasing learned weights, consistent with bursts acting as a gain signal rather than an error channel.",
       "test": "Closed-loop optogenetic control of apical dendritic drive contingent on trial outcome, with subsequent synaptic strength mapping between identified pre- and postsynaptic populations.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic",
+          "chronic-implant"
+        ]
+      },
       "refs": [
         "33986551",
         "28254942"
@@ -541,6 +635,12 @@
       "evidence": "Performance-optimized hierarchical models predict higher visual cortex responses, with predictivity tracking task performance, but the source of the remaining gap is disputed.",
       "falsifier": "Continued scaling of feedforward models closing the gap to the noise ceiling, including in late epochs and on challenge images.",
       "test": "A preregistered scaling study across feedforward and recurrent architectures evaluated on time-resolved recordings, with the residual analysed by epoch and image difficulty.",
+      "tractability": {
+        "effort": "months",
+        "requires": [
+          "large-compute"
+        ]
+      },
       "refs": [
         "24812127",
         "31243367",
@@ -581,6 +681,13 @@
       "evidence": "Avalanche statistics consistent with criticality have been reported in cortical networks, and population activity shows structured spontaneous dynamics, but a causal behavioural link is missing.",
       "falsifier": "Criticality measures that fail to predict behaviour beyond simple firing-rate or arousal covariates, or monotonic rather than inverted-U dependence.",
       "test": "Simultaneous large-scale recording and psychophysics with pharmacological or optogenetic excitation-inhibition shifts in both directions, with arousal regressed out.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic",
+          "chronic-implant"
+        ]
+      },
       "refs": [
         "14657176",
         "33029013",
@@ -618,6 +725,13 @@
       "evidence": "Mediodorsal thalamus has been shown to amplify prefrontal connectivity in support of attentional control, but whether it carries content is unresolved.",
       "falsifier": "Thalamic suppression producing systematic drift of population state toward the competing option, or thalamic activity itself carrying decodable rule identity before prefrontal activity does.",
       "test": "Timed thalamic suppression during a delayed rule-selection task, with simultaneous prefrontal and thalamic recordings and state-space collapse analysis.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic",
+          "chronic-implant"
+        ]
+      },
       "refs": [
         "28467827",
         "29760527"
@@ -653,6 +767,13 @@
       "evidence": "Visuomotor coupling during development shapes functional properties of mouse visual cortex, suggesting mismatch signals are learned rather than innate.",
       "falsifier": "Mismatch responses present at normal strength in decoupled-reared animals, or abolished only by manipulations that also change visual tuning.",
       "test": "Rearing with yoked decoupled visual feedback, followed by pathway-specific silencing in adulthood with tuning controls.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic",
+          "specialist-husbandry"
+        ]
+      },
       "refs": [
         "28602353"
       ]
@@ -693,6 +814,14 @@
       "evidence": "Mouse visual cortex population responses follow a power law with an exponent close to the theoretical bound for a smooth code, but cross-species generality has not been established.",
       "falsifier": "Reliable differences in exponent across areas or species under matched stimulus statistics and matched estimation methods.",
       "test": "A coordinated multi-site study using an identical stimulus set and a common eigenspectrum estimation pipeline across species and recording modalities.",
+      "tractability": {
+        "effort": "programme",
+        "requires": [
+          "nhp",
+          "human-subjects",
+          "large-compute"
+        ]
+      },
       "refs": [
         "31243367",
         "24812127"
@@ -729,6 +858,13 @@
       "evidence": "Conserved cortical cell types nonetheless show divergent features between human and mouse, including differences in intrinsic membrane properties of supragranular neurons.",
       "falsifier": "Divergence distributed evenly across gene families, or concordant pharmacological responses across species for most type-compound pairs.",
       "test": "Patch-seq in resected human tissue and matched mouse cortex with a shared compound panel, scoring predicted versus measured excitability change.",
+      "tractability": {
+        "effort": "programme",
+        "requires": [
+          "human-tissue",
+          "transgenic"
+        ]
+      },
       "refs": [
         "31435019",
         "30392798",
@@ -767,6 +903,12 @@
       "evidence": "Perineuronal nets have been shown to protect fear memories from erasure, implicating them in the stabilization of learned circuitry.",
       "falsifier": "Net degradation reopening plasticity in one modality but not others under matched protocols, implying modality-specific brakes.",
       "test": "A single study applying matched enzymatic and genetic net degradation across three sensory cortices in the same animals, with a common plasticity assay.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic"
+        ]
+      },
       "refs": [
         "19729657",
         "28154076"
@@ -802,6 +944,13 @@
       "evidence": "Long-duration sharp-wave ripples have been reported to improve memory, raising the question of what the extra duration carries.",
       "falsifier": "Prolonged ripples containing repeated or incoherent content, or trajectory length saturating while duration continues to increase.",
       "test": "Closed-loop ripple prolongation with simultaneous high-density recording and trajectory decoding, on a task with graded memory demand.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic",
+          "chronic-implant"
+        ]
+      },
       "refs": [
         "31197012",
         "28883072"
@@ -842,6 +991,12 @@
       "evidence": "Meta-reinforcement learning has been proposed as a framework in which dopamine trains prefrontal recurrent dynamics that then perform learning in their own right.",
       "falsifier": "Dopamine blockade impairing within-episode adaptation in trained animals as much as it impairs original learning.",
       "test": "Phase-specific dopaminergic silencing in a multi-variant bandit task, comparing training-phase and expression-phase blockade with matched total silencing.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic"
+        ]
+      },
       "refs": [
         "29760527",
         "31942076",
@@ -882,6 +1037,13 @@
       "evidence": "Neocortex has been shown to reduce coding precision during food scarcity, establishing an energy-precision trade-off within one species.",
       "falsifier": "Species differing substantially in information lost per unit energy saved under matched restriction.",
       "test": "Matched caloric restriction protocols with identical stimulus sets and simultaneous metabolic measurement in two species.",
+      "tractability": {
+        "effort": "programme",
+        "requires": [
+          "transgenic",
+          "specialist-husbandry"
+        ]
+      },
       "refs": [
         "34741806",
         "31243367"
@@ -917,6 +1079,12 @@
       "evidence": "Dendritic inhibition in neocortex is modulated in a layer-specific way during active behaviour, consistent with a gating role distinct from somatic gain control.",
       "falsifier": "VIP suppression changing somatic rates and tuning as much as it changes dendritic events, which would make disinhibition a general gain mechanism.",
       "test": "Simultaneous dendritic and somatic imaging with VIP silencing restricted to the learning episode, and chronic spine tracking across days.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic"
+        ]
+      },
       "refs": [
         "28254942",
         "33986551"
@@ -953,6 +1121,12 @@
       "evidence": "Nanoscale reconstruction of human cortex reported rare but powerful multi-synaptic connections, whose generality and physiological correlate remain open.",
       "falsifier": "Frequency of such connections matching a null model of axon-dendrite proximity in independent volumes, or no physiological distinction in paired recordings.",
       "test": "Common statistical analysis across available human, mouse and fly volumes against matched null models, plus targeted paired recordings guided by correlated light-EM.",
+      "tractability": {
+        "effort": "months",
+        "requires": [
+          "em-volume"
+        ]
+      },
       "refs": [
         "38723085",
         "39358518",
@@ -992,6 +1166,13 @@
       "evidence": "Importance-weighted consolidation prevents catastrophic forgetting in artificial networks, and NeuroAI programmes have argued such correspondences should be testable; the biological counterpart has not been identified at spine resolution.",
       "falsifier": "Stabilization distributed independently of task relevance, or resistance to modification predicted equally well by spine size alone.",
       "test": "Sequential two-task learning with chronic spine imaging, task-relevance mapping by optogenetic contribution, and spine-resolved proteomic or tagging readout.",
+      "tractability": {
+        "effort": "programme",
+        "requires": [
+          "transgenic",
+          "novel-method"
+        ]
+      },
       "refs": [
         "28292907",
         "36949048",
@@ -1030,6 +1211,12 @@
       "evidence": "Cerebellar granule cells have been shown to encode the expectation of reward, which is unexpected for a structure classically modelled as driven purely by sensory error.",
       "falsifier": "Silencing that input biasing the direction or asymptote of adaptation, or leaving learning rate unchanged, either of which contradicts a pure gain role.",
       "test": "Pathway-specific silencing of reward-expectation-carrying mossy fibres during a visuomotor adaptation task, fitting learning rate and asymptote separately with a state-space model.",
+      "tractability": {
+        "effort": "project",
+        "requires": [
+          "transgenic"
+        ]
+      },
       "refs": [
         "28321129",
         "31942076"

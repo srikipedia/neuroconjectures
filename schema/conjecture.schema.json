@@ -5,7 +5,7 @@
   "description": "A falsifiable claim in neuroscience, tagged on five facets. Facet terms must exist in data/taxonomy.json; scripts/validate.py enforces that, which JSON Schema alone cannot.",
   "type": "object",
   "required": ["id", "title", "card", "status", "claim", "stakes", "evidence", "falsifier", "test",
-               "domains", "regions", "species", "scales", "modalities", "refs"],
+               "tractability", "domains", "regions", "species", "scales", "modalities", "refs"],
   "additionalProperties": false,
   "properties": {
     "id": { "type": "string", "pattern": "^NC-[0-9]{4}$" },
@@ -30,6 +30,18 @@
     "species": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
     "scales": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
     "modalities": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+    "tractability": {
+      "type": "object",
+      "description": "What it would take to run the test, so a reader can filter to what their lab can start.",
+      "required": ["effort", "requires"],
+      "additionalProperties": false,
+      "properties": {
+        "effort": { "enum": ["months", "project", "programme"],
+                    "description": "months: existing methods and data, under a year. project: a PhD or postdoc project. programme: several labs, a new method, or access that takes years." },
+        "requires": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" },
+                      "description": "Gating access, from data/taxonomy.json. Use ['none-special'] when nothing gates it." }
+      }
+    },
     "refs": { "type": "array", "minItems": 1, "uniqueItems": true,
               "items": { "type": "string", "pattern": "^[0-9]+$" },
               "description": "PubMed IDs present in data/references.json." },
