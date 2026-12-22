@@ -1,0 +1,387 @@
+{
+ "version": "0.1.0",
+ "retrieved": "2026-12-22",
+ "source": "PubMed (NCBI E-utilities). Titles, DOIs, journals and years were retrieved programmatically and not transcribed by hand.",
+ "references": {
+  "14657176": {
+   "pmid": "14657176",
+   "doi": "10.1523/JNEUROSCI.23-35-11167.2003",
+   "title": "Neuronal avalanches in neocortical circuits",
+   "journal": "J Neurosci",
+   "year": 2003,
+   "first_author": "Beggs",
+   "n_authors": 2,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/14657176/"
+  },
+  "19729657": {
+   "pmid": "19729657",
+   "doi": "10.1126/science.1174146",
+   "title": "Perineuronal nets protect fear memories from erasure",
+   "journal": "Science",
+   "year": 2009,
+   "first_author": "Gogolla",
+   "n_authors": 4,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19729657/"
+  },
+  "24812127": {
+   "pmid": "24812127",
+   "doi": "10.1073/pnas.1403112111",
+   "title": "Performance-optimized hierarchical models predict neural responses in higher visual cortex",
+   "journal": "Proc Natl Acad Sci U S A",
+   "year": 2014,
+   "first_author": "Yamins",
+   "n_authors": 6,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24812127/"
+  },
+  "26317475": {
+   "pmid": "26317475",
+   "doi": "10.1016/j.cell.2015.07.057",
+   "title": "Central Cholinergic Neurons Are Rapidly Recruited by Reinforcement Feedback",
+   "journal": "Cell",
+   "year": 2015,
+   "first_author": "Hangya",
+   "n_authors": 4,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26317475/"
+  },
+  "26451489": {
+   "pmid": "26451489",
+   "doi": "10.1016/j.cell.2015.09.029",
+   "title": "Reconstruction and Simulation of Neocortical Microcircuitry",
+   "journal": "Cell",
+   "year": 2015,
+   "first_author": "Markram",
+   "n_authors": 82,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26451489/"
+  },
+  "27824036": {
+   "pmid": "27824036",
+   "doi": "10.1038/ncomms13289",
+   "title": "Pupil fluctuations track rapid changes in adrenergic and cholinergic activity in cortex",
+   "journal": "Nat Commun",
+   "year": 2016,
+   "first_author": "Reimer",
+   "n_authors": 7,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27824036/"
+  },
+  "27462810": {
+   "pmid": "27462810",
+   "doi": "10.1038/nature19058",
+   "title": "A trans-synaptic nanocolumn aligns neurotransmitter release to receptors",
+   "journal": "Nature",
+   "year": 2016,
+   "first_author": "Tang",
+   "n_authors": 6,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27462810/"
+  },
+  "28602353": {
+   "pmid": "28602353",
+   "doi": "10.1016/j.cell.2017.05.023",
+   "title": "Visuomotor Coupling Shapes the Functional Development of Mouse Visual Cortex",
+   "journal": "Cell",
+   "year": 2017,
+   "first_author": "Attinger",
+   "n_authors": 3,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28602353/"
+  },
+  "28883072": {
+   "pmid": "28883072",
+   "doi": "10.1126/science.aan3846",
+   "title": "Behavioral time scale synaptic plasticity underlies CA1 place fields",
+   "journal": "Science",
+   "year": 2017,
+   "first_author": "Bittner",
+   "n_authors": 5,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28883072/"
+  },
+  "28823559": {
+   "pmid": "28823559",
+   "doi": "10.1016/j.cell.2017.07.021",
+   "title": "Dynamic Reorganization of Neuronal Activity Patterns in Parietal Cortex",
+   "journal": "Cell",
+   "year": 2017,
+   "first_author": "Driscoll",
+   "n_authors": 5,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28823559/"
+  },
+  "28292907": {
+   "pmid": "28292907",
+   "doi": "10.1073/pnas.1611835114",
+   "title": "Overcoming catastrophic forgetting in neural networks",
+   "journal": "Proc Natl Acad Sci U S A",
+   "year": 2017,
+   "first_author": "Kirkpatrick",
+   "n_authors": 14,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28292907/"
+  },
+  "28254942": {
+   "pmid": "28254942",
+   "doi": "10.1126/science.aag2599",
+   "title": "Layer-specific modulation of neocortical dendritic inhibition during active wakefulness",
+   "journal": "Science",
+   "year": 2017,
+   "first_author": "Muñoz",
+   "n_authors": 4,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28254942/"
+  },
+  "28467827": {
+   "pmid": "28467827",
+   "doi": "10.1038/nature22073",
+   "title": "Thalamic amplification of cortical connectivity sustains attentional control",
+   "journal": "Nature",
+   "year": 2017,
+   "first_author": "Schmitt",
+   "n_authors": 6,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28467827/"
+  },
+  "28321129": {
+   "pmid": "28321129",
+   "doi": "10.1038/nature21726",
+   "title": "Cerebellar granule cells encode the expectation of reward",
+   "journal": "Nature",
+   "year": 2017,
+   "first_author": "Wagner",
+   "n_authors": 5,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28321129/"
+  },
+  "28154076": {
+   "pmid": "28154076",
+   "doi": "10.1126/science.aah5982",
+   "title": "Ultrastructural evidence for synaptic scaling across the wake/sleep cycle",
+   "journal": "Science",
+   "year": 2017,
+   "first_author": "de Vivo",
+   "n_authors": 7,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28154076/"
+  },
+  "30392798": {
+   "pmid": "30392798",
+   "doi": "10.1016/j.neuron.2018.10.012",
+   "title": "h-Channels Contribute to Divergent Intrinsic Membrane Properties of Supragranular Pyramidal Neurons in Human versus Mouse Cerebral Cortex",
+   "journal": "Neuron",
+   "year": 2018,
+   "first_author": "Kalmbach",
+   "n_authors": 23,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30392798/"
+  },
+  "29760527": {
+   "pmid": "29760527",
+   "doi": "10.1038/s41593-018-0147-8",
+   "title": "Prefrontal cortex as a meta-reinforcement learning system",
+   "journal": "Nat Neurosci",
+   "year": 2018,
+   "first_author": "Wang",
+   "n_authors": 8,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29760527/"
+  },
+  "31197012": {
+   "pmid": "31197012",
+   "doi": "10.1126/science.aax0758",
+   "title": "Long-duration hippocampal sharp wave ripples improve memory",
+   "journal": "Science",
+   "year": 2019,
+   "first_author": "Fernández-Ruiz",
+   "n_authors": 6,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31197012/"
+  },
+  "31435019": {
+   "pmid": "31435019",
+   "doi": "10.1038/s41586-019-1506-7",
+   "title": "Conserved cell types with divergent features in human versus mouse cortex",
+   "journal": "Nature",
+   "year": 2019,
+   "first_author": "Hodge",
+   "n_authors": 64,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31435019/"
+  },
+  "31230713": {
+   "pmid": "31230713",
+   "doi": "10.1016/j.cell.2019.05.050",
+   "title": "Glia Accumulate Evidence that Actions Are Futile and Suppress Unsuccessful Behavior",
+   "journal": "Cell",
+   "year": 2019,
+   "first_author": "Mu",
+   "n_authors": 9,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31230713/"
+  },
+  "31243367": {
+   "pmid": "31243367",
+   "doi": "10.1038/s41586-019-1346-5",
+   "title": "High-dimensional geometry of population responses in visual cortex",
+   "journal": "Nature",
+   "year": 2019,
+   "first_author": "Stringer",
+   "n_authors": 5,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31243367/"
+  },
+  "31942076": {
+   "pmid": "31942076",
+   "doi": "10.1038/s41586-019-1924-6",
+   "title": "A distributional code for value in dopamine-based reinforcement learning",
+   "journal": "Nature",
+   "year": 2020,
+   "first_author": "Dabney",
+   "n_authors": 7,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31942076/"
+  },
+  "33029013": {
+   "pmid": "33029013",
+   "doi": "10.1038/s41586-020-2802-y",
+   "title": "Spontaneous travelling cortical waves gate perception in behaving primates",
+   "journal": "Nature",
+   "year": 2020,
+   "first_author": "Davis",
+   "n_authors": 5,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33029013/"
+  },
+  "31896716": {
+   "pmid": "31896716",
+   "doi": "10.1126/science.aax6239",
+   "title": "Dendritic action potentials and computation in human layer 2/3 cortical neurons",
+   "journal": "Science",
+   "year": 2020,
+   "first_author": "Gidon",
+   "n_authors": 9,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31896716/"
+  },
+  "34380016": {
+   "pmid": "34380016",
+   "doi": "10.1016/j.neuron.2021.07.002",
+   "title": "Single cortical neurons as deep artificial neural networks",
+   "journal": "Neuron",
+   "year": 2021,
+   "first_author": "Beniaguev",
+   "n_authors": 3,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34380016/"
+  },
+  "33986551": {
+   "pmid": "33986551",
+   "doi": "10.1038/s41593-021-00857-x",
+   "title": "Burst-dependent synaptic plasticity can coordinate learning in hierarchical circuits",
+   "journal": "Nat Neurosci",
+   "year": 2021,
+   "first_author": "Payeur",
+   "n_authors": 5,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33986551/"
+  },
+  "34108681": {
+   "pmid": "34108681",
+   "doi": "10.1038/s41586-021-03628-7",
+   "title": "Representational drift in primary olfactory cortex",
+   "journal": "Nature",
+   "year": 2021,
+   "first_author": "Schoonover",
+   "n_authors": 4,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34108681/"
+  },
+  "35650441": {
+   "pmid": "35650441",
+   "doi": "10.1038/s41586-022-04782-2",
+   "title": "Spatiotemporal dynamics of noradrenaline during learned behaviour",
+   "journal": "Nature",
+   "year": 2022,
+   "first_author": "Breton-Provencher",
+   "n_authors": 5,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35650441/"
+  },
+  "35022611": {
+   "pmid": "35022611",
+   "doi": "10.1038/s41586-021-04268-7",
+   "title": "Toroidal topology of population activity in grid cells",
+   "journal": "Nature",
+   "year": 2022,
+   "first_author": "Gardner",
+   "n_authors": 8,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35022611/"
+  },
+  "34741806": {
+   "pmid": "34741806",
+   "doi": "10.1016/j.neuron.2021.10.024",
+   "title": "Neocortex saves energy by reducing coding precision during food scarcity",
+   "journal": "Neuron",
+   "year": 2022,
+   "first_author": "Padamsey",
+   "n_authors": 4,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34741806/"
+  },
+  "37295402": {
+   "pmid": "37295402",
+   "doi": "10.1016/j.cell.2023.05.004",
+   "title": "Temperature-dependent RNA editing in octopus extensively recodes the neural proteome",
+   "journal": "Cell",
+   "year": 2023,
+   "first_author": "Birk",
+   "n_authors": 11,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37295402/"
+  },
+  "37914938": {
+   "pmid": "37914938",
+   "doi": "10.1038/s41586-023-06683-4",
+   "title": "Neural signal propagation atlas of Caenorhabditis elegans",
+   "journal": "Nature",
+   "year": 2023,
+   "first_author": "Randi",
+   "n_authors": 4,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37914938/"
+  },
+  "37935195": {
+   "pmid": "37935195",
+   "doi": "10.1016/j.neuron.2023.09.043",
+   "title": "The neuropeptidergic connectome of C. elegans",
+   "journal": "Neuron",
+   "year": 2023,
+   "first_author": "Ripoll-Sánchez",
+   "n_authors": 13,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37935195/"
+  },
+  "36949048": {
+   "pmid": "36949048",
+   "doi": "10.1038/s41467-023-37180-x",
+   "title": "Catalyzing next-generation Artificial Intelligence through NeuroAI",
+   "journal": "Nat Commun",
+   "year": 2023,
+   "first_author": "Zador",
+   "n_authors": 27,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36949048/"
+  },
+  "39358518": {
+   "pmid": "39358518",
+   "doi": "10.1038/s41586-024-07558-y",
+   "title": "Neuronal wiring diagram of an adult brain",
+   "journal": "Nature",
+   "year": 2024,
+   "first_author": "Dorkenwald",
+   "n_authors": 47,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39358518/"
+  },
+  "39261740": {
+   "pmid": "39261740",
+   "doi": "10.1038/s41586-024-07939-3",
+   "title": "Connectome-constrained networks predict neural activity across the fly visual system",
+   "journal": "Nature",
+   "year": 2024,
+   "first_author": "Lappalainen",
+   "n_authors": 10,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39261740/"
+  },
+  "38723085": {
+   "pmid": "38723085",
+   "doi": "10.1126/science.adk4858",
+   "title": "A petavoxel fragment of human cerebral cortex reconstructed at nanoscale resolution",
+   "journal": "Science",
+   "year": 2024,
+   "first_author": "Shapson-Coe",
+   "n_authors": 31,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38723085/"
+  },
+  "39506118": {
+   "pmid": "39506118",
+   "doi": "10.1038/s41586-024-08170-w",
+   "title": "Learning-associated astrocyte ensembles regulate memory recall",
+   "journal": "Nature",
+   "year": 2025,
+   "first_author": "Williamson",
+   "n_authors": 9,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39506118/"
+  }
+ }
+}

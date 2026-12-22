@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neuroconjectures</title>
+<meta name="claude:search" content="Neuroconjectures is an open catalog of falsifiable claims in neuroscience, each stating what would prove it wrong. Entries are cross-filtered by domain (molecular, cellular, systems, computational, NeuroAI), brain region, species, scale of organisation and recording modality. It looks like a research index: a filter rail of tagged facets beside a list of claim cards that open into full detail with citations. Similar in spirit to Claude Conjectures, but for neuroscience." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  /* Lab-notebook index: cool paper, ink, one teal accent; rail + list, detail opens over it. */
+  --paper:#f1f2f4; --card:#ffffff; --ink:#15181d; --muted:#5c6470;
+  --line:#d8dce2; --accent:#126b63; --accent-soft:#dbeceb;
+  --open:#6b7280; --under-test:#9a6207; --supported:#146c43; --refuted:#a3281f; --retired:#8b8f96;
+  --display:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#111418; --card:#191d23; --ink:#e9ecf1; --muted:#99a2ae;
+    --line:#2c323a; --accent:#54bdb1; --accent-soft:#17312f;
+    --open:#99a2ae; --under-test:#d2a03c; --supported:#5bbd87; --refuted:#e0786c; --retired:#79818c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111418; --card:#191d23; --ink:#e9ecf1; --muted:#99a2ae;
+  --line:#2c323a; --accent:#54bdb1; --accent-soft:#17312f;
+  --open:#99a2ae; --under-test:#d2a03c; --supported:#5bbd87; --refuted:#e0786c; --retired:#79818c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+header.top{border-bottom:1px solid var(--line);background:var(--card)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.masthead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;padding:22px 0 18px}
+.brand h1{font-size:30px;letter-spacing:-.015em}
+.brand p{margin:6px 0 0;color:var(--muted);max-width:62ch;font-size:15px}
+.tally{display:flex;gap:22px;font-variant-numeric:tabular-nums}
+.tally div{text-align:right}
+.tally b{display:block;font-family:var(--display);font-size:24px;line-height:1.1}
+.tally span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+main{display:grid;grid-template-columns:286px minmax(0,1fr);gap:28px;padding:22px 0 56px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.rail{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;padding-right:4px}
+@media (max-width:900px){.rail{position:static;max-height:none}}
+.facet{border-top:1px solid var(--line);padding:14px 0 4px}
+.facet:first-child{border-top:0;padding-top:0}
+.facet h3{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:4px 10px;font:500 13px var(--body);cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.chip i{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+.chip[aria-pressed="true"] i{color:var(--accent)}
+.chip:disabled{opacity:.38;cursor:default}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+#q{flex:1 1 260px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);
+  color:var(--ink);font:400 15px var(--body)}
+#q:focus,.chip:focus-visible,button:focus-visible,article:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 13px;
+  font:500 14px var(--body);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.list{display:flex;flex-direction:column;gap:12px}
+article.conj{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--open);border-radius:10px;
+  padding:16px 18px;cursor:pointer}
+article.conj:hover{border-color:var(--accent);border-left-color:var(--accent)}
+article.conj .meta{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.id{font:500 12px var(--mono);color:var(--muted)}
+.status{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.07em}
+.card-line{color:var(--muted);font-style:italic;font-size:14px}
+article.conj h2{font-size:18.5px;line-height:1.32;letter-spacing:-.005em;margin:2px 0 9px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font:500 11.5px var(--body);border:1px solid var(--line);border-radius:5px;padding:2px 7px;color:var(--muted)}
+.tag.dom{color:var(--accent);border-color:var(--accent)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:40px 20px;text-align:center;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0;
+  max-width:760px;width:calc(100vw - 32px);max-height:88vh}
+dialog::backdrop{background:rgba(8,10,14,.55)}
+.sheet{padding:22px 26px 26px}
+.sheet h2{font-size:23px;line-height:1.28;margin:8px 0 4px}
+.sheet section{margin-top:18px}
+.sheet section h4{font:600 11.5px var(--body);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 5px}
+.sheet p{margin:0}
+.falsifier{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 14px}
+.refs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+.refs li{font-size:14px;line-height:1.45}
+.refs .jr{color:var(--muted)}
+.facets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.facets-grid div h4{margin-bottom:4px}
+.close{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px 10px 0;background:var(--card)}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;padding:18px 0 40px}
+footer p{margin:0 0 7px;max-width:88ch}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap masthead">
+    <div class="brand">
+      <h1>Neuroconjectures</h1>
+      <p>An open catalog of falsifiable claims in neuroscience. Every entry states a claim, the evidence behind it, and the result that would prove it wrong.</p>
+    </div>
+    <div class="tally">
+      <div><b id="t-total">0</b><span>Conjectures</span></div>
+      <div><b id="t-refs">0</b><span>References</span></div>
+      <div><b id="t-open">0</b><span>Open</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+    <aside class="rail" id="rail" aria-label="Filters"></aside>
+    <div>
+      <div class="controls">
+        <input id="q" type="search" placeholder="Search claims, evidence, falsifiers…" aria-label="Search conjectures" />
+        <button class="btn" id="clear" type="button">Clear filters</button>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+  </main>
+  <footer>
+    <p><strong>Status of this catalog.</strong> This is a seed set drafted for expert review, not a finished reference. Each claim is a proposal about what is worth testing; none has been adjudicated here.</p>
+    <p><strong>On the citations.</strong> References are published work that motivates a claim. Citing a paper does not mean its authors stated or endorse the conjecture. Titles, journals, years and DOIs were retrieved from PubMed programmatically.</p>
+  </footer>
+</div>
+
+<dialog id="sheet"><div class="close"><button class="btn" id="close" type="button">Close</button></div><div class="sheet" id="sheet-body"></div></dialog>
+
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s);
+const FACETS = ["domains", "regions", "species", "scales", "modalities"];
+const LABEL = { domains: "Domain", regions: "Brain region", species: "Species", scales: "Scale of organisation", modalities: "Modality" };
+
+let TAX, REFS, CONJ;
+const picked = Object.fromEntries(FACETS.map(f => [f, new Set()]));
+let query = "";
+
+const names = f => new Map(TAX[f].map(t => [t.id, t.label]));
+let NAMES = {};
+
+function matches(c, skip) {
+  for (const f of FACETS) {
+    if (f === skip) continue;
+    const want = picked[f];
+    if (want.size && !c[f].some(t => want.has(t))) return false;
+  }
+  if (query) {
+    const hay = [c.title, c.card, c.claim, c.evidence, c.falsifier, c.test, c.id].join(" ").toLowerCase();
+    if (!query.split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+const visible = () => CONJ.filter(c => matches(c, null));
+
+function renderRail() {
+  $("#rail").innerHTML = FACETS.map(f => {
+    const pool = CONJ.filter(c => matches(c, f));
+    const chips = TAX[f].map(t => {
+      const n = pool.filter(c => c[f].includes(t.id)).length;
+      const on = picked[f].has(t.id);
+      return `<button class="chip" type="button" role="button" aria-pressed="${on}" data-facet="${f}" data-id="${t.id}"${n || on ? "" : " disabled"}>${t.label} <i>${n}</i></button>`;
+    }).join("");
+    return `<div class="facet"><h3>${LABEL[f]}</h3><div class="chips">${chips}</div></div>`;
+  }).join("");
+}
+
+function tagsFor(c) {
+  const dom = c.domains.map(d => `<span class="tag dom">${NAMES.domains.get(d)}</span>`);
+  const rest = [...c.regions.map(t => NAMES.regions.get(t)), ...c.species.map(t => NAMES.species.get(t)),
+                ...c.scales.map(t => NAMES.scales.get(t))].map(l => `<span class="tag">${l}</span>`);
+  return dom.concat(rest).join("");
+}
+
+function renderList() {
+  const rows = visible();
+  $("#count").textContent = `${rows.length} of ${CONJ.length} shown`;
+  $("#list").innerHTML = rows.length ? rows.map(c => `
+    <article class="conj" tabindex="0" data-id="${c.id}" style="border-left-color:var(--${c.status})">
+      <div class="meta"><span class="id">${c.id}</span>
+        <span class="status" style="color:var(--${c.status})">${NAMES.statuses.get(c.status)}</span>
+        <span class="card-line">${c.card}</span></div>
+      <h2>${c.title}</h2>
+      <div class="tags">${tagsFor(c)}</div>
+    </article>`).join("")
+    : `<div class="empty">No conjecture matches these filters. Narrow the search or clear a facet.</div>`;
+  exportRows(rows);
+}
+
+function refLine(p) {
+  const r = REFS[p];
+  if (!r) return `<li>${p}</li>`;
+  const et = r.n_authors > 1 ? " et al." : "";
+  return `<li>${r.first_author}${et} (${r.year}). ${r.title}. <span class="jr">${r.journal}.</span>
+    <a href="${r.url}" target="_blank" rel="noopener">PMID ${r.pmid}</a>${r.doi ? ` · <a href="https://doi.org/${r.doi}" target="_blank" rel="noopener">doi</a>` : ""}</li>`;
+}
+
+function openSheet(id) {
+  const c = CONJ.find(x => x.id === id);
+  $("#sheet-body").innerHTML = `
+    <div class="meta"><span class="id">${c.id}</span>
+      <span class="status" style="color:var(--${c.status})">${NAMES.statuses.get(c.status)}</span>
+      <span class="card-line">${c.card}</span></div>
+    <h2>${c.title}</h2>
+    <section><h4>Claim</h4><p>${c.claim}</p></section>
+    <section><h4>What would prove it wrong</h4><p class="falsifier">${c.falsifier}</p></section>
+    <section><h4>Evidence behind it</h4><p>${c.evidence}</p></section>
+    <section><h4>A test that would settle it</h4><p>${c.test}</p></section>
+    <section><h4>Classification</h4><div class="facets-grid">${FACETS.map(f =>
+      `<div><h4>${LABEL[f]}</h4><div class="tags">${c[f].map(t => `<span class="tag${f === "domains" ? " dom" : ""}">${NAMES[f].get(t)}</span>`).join("")}</div></div>`).join("")}</div></section>
+    <section><h4>References</h4><ul class="refs">${c.refs.map(refLine).join("")}</ul></section>`;
+  $("#sheet").showModal();
+}
+
+function exportRows(rows) {
+  addEventListener("claude:export", e => e.detail.setRows("#list", rows.map(c => ({
+    ID: c.id, Status: NAMES.statuses.get(c.status), Conjecture: c.title, Summary: c.card,
+    Claim: c.claim, "Would prove it wrong": c.falsifier, Evidence: c.evidence, Test: c.test,
+    Domains: c.domains.map(t => NAMES.domains.get(t)).join("; "),
+    Regions: c.regions.map(t => NAMES.regions.get(t)).join("; "),
+    Species: c.species.map(t => NAMES.species.get(t)).join("; "),
+    Scales: c.scales.map(t => NAMES.scales.get(t)).join("; "),
+    Modalities: c.modalities.map(t => NAMES.modalities.get(t)).join("; "),
+    References: c.refs.map(p => REFS[p] ? `${REFS[p].first_author} ${REFS[p].year} (PMID ${p})` : p).join("; ")
+  }))), { once: true });
+}
+
+function draw() { renderRail(); renderList(); }
+
+$("#rail").addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (!b || b.disabled) return;
+  const set = picked[b.dataset.facet];
+  set.has(b.dataset.id) ? set.delete(b.dataset.id) : set.add(b.dataset.id);
+  draw();
+});
+$("#list").addEventListener("click", e => {
+  const a = e.target.closest("article.conj");
+  if (a) openSheet(a.dataset.id);
+});
+$("#list").addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.closest("article.conj")) {
+    e.preventDefault(); openSheet(e.target.closest("article.conj").dataset.id);
+  }
+});
+$("#q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); draw(); });
+$("#clear").addEventListener("click", () => {
+  FACETS.forEach(f => picked[f].clear());
+  query = ""; $("#q").value = ""; draw();
+});
+$("#close").addEventListener("click", () => $("#sheet").close());
+
+const j = async p => (await fetch(p)).json();
+try {
+  const [tax, refs, conj] = await Promise.all([j("data/taxonomy.json"), j("data/references.json"), j("data/conjectures.json")]);
+  TAX = tax; REFS = refs.references; CONJ = conj.conjectures;
+  NAMES = Object.fromEntries([...FACETS, "statuses"].map(f => [f, names(f)]));
+  $("#t-total").textContent = CONJ.length;
+  $("#t-refs").textContent = Object.keys(REFS).length;
+  $("#t-open").textContent = CONJ.filter(c => c.status === "open").length;
+  draw();
+} catch (err) {
+  $("#list").innerHTML = `<div class="empty">Could not load the catalog data. Serve this folder over HTTP (for example <code>python3 -m http.server</code>) rather than opening the file directly.</div>`;
+}
+</script>
+</body>
+</html>

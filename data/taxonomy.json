@@ -1,0 +1,76 @@
+{
+  "version": "0.1.0",
+  "note": "Controlled vocabularies. Every conjecture is tagged on all five facets. Domains are not mutually exclusive.",
+  "domains": [
+    { "id": "molecular", "label": "Molecular", "blurb": "Genes, transcripts, proteins, receptors, post-translational and RNA-level regulation." },
+    { "id": "cellular", "label": "Cellular", "blurb": "Single neurons and glia: excitability, dendrites, synapses, cell types." },
+    { "id": "systems", "label": "Systems", "blurb": "Circuits, areas and behaviour: population codes, long-range interactions." },
+    { "id": "computational", "label": "Computational", "blurb": "Theory, normative accounts, simulation and model-based inference." },
+    { "id": "neuroai", "label": "NeuroAI", "blurb": "Artificial networks as models of brains, and brain mechanisms as design principles." }
+  ],
+  "regions": [
+    { "id": "neocortex", "label": "Neocortex" },
+    { "id": "v1", "label": "Primary visual cortex" },
+    { "id": "ventral-stream", "label": "Ventral visual stream" },
+    { "id": "pfc", "label": "Prefrontal cortex" },
+    { "id": "ppc", "label": "Posterior parietal cortex" },
+    { "id": "hippocampus", "label": "Hippocampus" },
+    { "id": "entorhinal", "label": "Entorhinal cortex" },
+    { "id": "piriform", "label": "Piriform cortex" },
+    { "id": "cerebellum", "label": "Cerebellum" },
+    { "id": "thalamus", "label": "Thalamus" },
+    { "id": "basal-forebrain", "label": "Basal forebrain" },
+    { "id": "midbrain-da", "label": "Midbrain dopamine nuclei" },
+    { "id": "locus-coeruleus", "label": "Locus coeruleus" },
+    { "id": "hindbrain", "label": "Hindbrain" },
+    { "id": "whole-brain", "label": "Whole brain" },
+    { "id": "invertebrate-cns", "label": "Invertebrate CNS" }
+  ],
+  "species": [
+    { "id": "human", "label": "Human" },
+    { "id": "macaque", "label": "Macaque" },
+    { "id": "mouse", "label": "Mouse" },
+    { "id": "rat", "label": "Rat" },
+    { "id": "zebrafish", "label": "Zebrafish" },
+    { "id": "drosophila", "label": "Drosophila" },
+    { "id": "celegans", "label": "C. elegans" },
+    { "id": "octopus", "label": "Octopus / cephalopod" },
+    { "id": "cross-species", "label": "Cross-species" },
+    { "id": "in-silico", "label": "In silico" }
+  ],
+  "scales": [
+    { "id": "molecule", "label": "Molecule", "order": 1 },
+    { "id": "synapse", "label": "Synapse", "order": 2 },
+    { "id": "dendrite", "label": "Dendrite / compartment", "order": 3 },
+    { "id": "neuron", "label": "Single neuron", "order": 4 },
+    { "id": "microcircuit", "label": "Microcircuit", "order": 5 },
+    { "id": "area", "label": "Area / population", "order": 6 },
+    { "id": "network", "label": "Multi-area network", "order": 7 },
+    { "id": "organism", "label": "Whole organism / behaviour", "order": 8 }
+  ],
+  "modalities": [
+    { "id": "patch-clamp", "label": "Patch clamp" },
+    { "id": "two-photon", "label": "Two-photon imaging" },
+    { "id": "voltage-imaging", "label": "Voltage imaging" },
+    { "id": "ephys-array", "label": "High-density extracellular ephys" },
+    { "id": "sensors", "label": "Genetically encoded sensors" },
+    { "id": "optogenetics", "label": "Optogenetics / chemogenetics" },
+    { "id": "em-connectomics", "label": "EM connectomics" },
+    { "id": "superres", "label": "Super-resolution microscopy" },
+    { "id": "transcriptomics", "label": "Single-cell transcriptomics" },
+    { "id": "proteomics", "label": "Proteomics / biochemistry" },
+    { "id": "genetic-perturbation", "label": "Genetic perturbation" },
+    { "id": "human-noninvasive", "label": "Human non-invasive (fMRI/MEG/EEG)" },
+    { "id": "human-intracranial", "label": "Human intracranial" },
+    { "id": "behaviour", "label": "Quantitative behaviour" },
+    { "id": "simulation", "label": "Simulation / modelling" },
+    { "id": "ann-training", "label": "ANN training and analysis" }
+  ],
+  "statuses": [
+    { "id": "open", "label": "Open", "blurb": "Stated, falsifiable, no decisive test reported." },
+    { "id": "under-test", "label": "Under test", "blurb": "A lab has publicly registered or begun a decisive test." },
+    { "id": "supported", "label": "Supported", "blurb": "A decisive test reported results consistent with the claim." },
+    { "id": "refuted", "label": "Refuted", "blurb": "A decisive test reported results inconsistent with the claim." },
+    { "id": "retired", "label": "Retired", "blurb": "Withdrawn as ill-posed, redundant or already settled in the literature." }
+  ]
+}

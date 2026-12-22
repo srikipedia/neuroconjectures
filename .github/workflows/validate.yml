@@ -1,0 +1,30 @@
+name: validate catalog
+on:
+  push:
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate dataset
+        run: python3 scripts/validate.py
+      - name: Check entries against JSON Schema
+        run: |
+          pip install --quiet jsonschema
+          python3 - <<'PY'
+          import json
+          from jsonschema import Draft202012Validator
+          schema = json.load(open("schema/conjecture.schema.json"))
+          entries = json.load(open("data/conjectures.json"))["conjectures"]
+          v = Draft202012Validator(schema)
+          bad = 0
+          for e in entries:
+              for err in sorted(v.iter_errors(e), key=lambda x: x.path):
+                  bad += 1
+                  print(f"{e.get('id')}: {'/'.join(map(str, err.path))}: {err.message}")
+          raise SystemExit(1 if bad else 0)
+          PY
