@@ -26,7 +26,7 @@ Every entry carries two fields that do the real work:
 
 ## Addressing an entry
 
-Every conjecture has its own URL: `neuroconjectures.ai/#nc-0014` opens NC-0014 directly, so an
+Every conjecture has its own URL: `srikipedia.github.io/neuroconjectures/#nc-0014` opens NC-0014 directly, so an
 entry can be cited in a grant application, sent to a collaborator or bookmarked. Each entry's
 detail view carries a copy-link button.
 
@@ -92,10 +92,14 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`. Any static host works.
 
-The repository is set up to serve itself: `CNAME` points at **neuroconjectures.ai** and
-`.nojekyll` stops GitHub Pages from running the files through Jekyll. Enable Pages on the `main`
-branch at root, then point an `ALIAS`/`ANAME` record for the apex domain at GitHub Pages (or a
-`CNAME` record for `www`), and the site is live with no build step.
+The repository serves itself from GitHub Pages at
+**https://srikipedia.github.io/neuroconjectures/**, with no build step. `.nojekyll` stops Pages
+running the files through Jekyll, which would otherwise interfere with `data/`.
+
+To move it to a custom domain later, add a `CNAME` file containing the bare domain and point DNS
+at GitHub Pages — four `A` records for an apex domain (185.199.108–111.153), or a `CNAME` record
+for a `www` subdomain. Add the file only once DNS resolves: its presence forces the custom domain,
+so committing it early makes the `github.io` address redirect somewhere that does not answer.
 
 ## Validating
 
