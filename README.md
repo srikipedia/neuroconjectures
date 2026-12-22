@@ -72,8 +72,12 @@ The page fetches its data, so serve the folder rather than opening the file:
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. Any static host works, including GitHub Pages from the
-repository root.
+Then open `http://localhost:8000`. Any static host works.
+
+The repository is set up to serve itself: `CNAME` points at **neuroconjectures.ai** and
+`.nojekyll` stops GitHub Pages from running the files through Jekyll. Enable Pages on the `main`
+branch at root, then point an `ALIAS`/`ANAME` record for the apex domain at GitHub Pages (or a
+`CNAME` record for `www`), and the site is live with no build step.
 
 ## Validating
 
