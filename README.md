@@ -1,8 +1,8 @@
 # Neuroconjectures
 
-An open catalog of **falsifiable claims in neuroscience**. Each entry states a claim, the
-published evidence that motivates it, the result that would prove it wrong, and a concrete
-experiment that would settle it.
+An open catalog of **falsifiable claims in neuroscience**. Each entry states a claim, what changes
+if it holds, the published evidence that motivates it, the result that would prove it wrong, and a
+concrete experiment that would settle it.
 
 The model is Anthropic's [Claude Conjectures](https://conjectures.claude.com) — a public list of
 candidate discoveries, each testable — applied to neuroscience and curated from the published
@@ -15,8 +15,20 @@ A conjecture, not an open question. "How does the cortex assign credit?" is not 
 the direction a burst-dependent rule predicts" is, because an experiment can come back the other
 way.
 
-Every entry carries a **falsifier**: the specific observation that would retire it. If you cannot
-write one, the entry is not ready.
+Every entry carries two fields that do the real work:
+
+- a **falsifier** — the specific observation that would retire it. If you cannot write one, the
+  entry is not ready.
+- **stakes** — what changes if the claim holds. Which method turns out to measure the wrong
+  variable, which model class is validated or discarded, which therapeutic target moves. This is
+  what a reader uses to decide whether an entry is worth a year of their life, so vagueness here
+  ("would transform our understanding") fails review as surely as a missing falsifier.
+
+## Addressing an entry
+
+Every conjecture has its own URL: `neuroconjectures.ai/#nc-0014` opens NC-0014 directly, so an
+entry can be cited in a grant application, sent to a collaborator or bookmarked. Each entry's
+detail view carries a copy-link button.
 
 ## Classification
 

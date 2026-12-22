@@ -15,7 +15,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 
-REQUIRED_TEXT = ["title", "card", "claim", "evidence", "falsifier", "test"]
+REQUIRED_TEXT = ["title", "card", "claim", "stakes", "evidence", "falsifier", "test"]
 FACETS = {
     "domains": "domains",
     "regions": "regions",

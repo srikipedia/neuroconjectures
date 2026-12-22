@@ -4,7 +4,7 @@
   "title": "Neuroconjecture",
   "description": "A falsifiable claim in neuroscience, tagged on five facets. Facet terms must exist in data/taxonomy.json; scripts/validate.py enforces that, which JSON Schema alone cannot.",
   "type": "object",
-  "required": ["id", "title", "card", "status", "claim", "evidence", "falsifier", "test",
+  "required": ["id", "title", "card", "status", "claim", "stakes", "evidence", "falsifier", "test",
                "domains", "regions", "species", "scales", "modalities", "refs"],
   "additionalProperties": false,
   "properties": {
@@ -16,6 +16,8 @@
     "status": { "enum": ["open", "under-test", "supported", "refuted", "retired"] },
     "claim": { "type": "string", "minLength": 60,
                "description": "The precise statement, including its quantitative commitment." },
+    "stakes": { "type": "string", "minLength": 40,
+                "description": "What changes if the claim holds: which methods, models, models of disease or downstream fields are affected. Not a restatement of the claim." },
     "evidence": { "type": "string", "minLength": 40,
                   "description": "What the cited work reported, phrased so it is clear the authors did not make this conjecture." },
     "falsifier": { "type": "string", "minLength": 40,

@@ -18,6 +18,20 @@ An entry is ready when all five of these hold.
    paper already answered belongs in the issue tracker, not the catalog.
 5. **The test is feasible with current or near-term methods.** Name the methods.
 
+## Writing the stakes
+
+`stakes` answers one question: **what changes if this holds?** It is the field a reader uses to
+decide whether the entry is worth a year of their life, so it carries as much weight as the claim.
+
+Name what would have to be revised — a method that measures the wrong variable, a model class that
+would be validated or discarded, a therapeutic target that would move, a body of literature that
+would turn out confounded. Be concrete about which one.
+
+Do not restate the claim in grander words. "This would transform our understanding of memory" says
+nothing; "every engram manipulation that targets neurons alone would be incomplete" names the
+consequence. If the honest answer is that little would change, the entry is a detail, not a
+conjecture worth cataloguing.
+
 ## Required fields
 
 | Field | What goes in it |
@@ -27,6 +41,7 @@ An entry is ready when all five of these hold.
 | `card` | A short handle, a few words |
 | `status` | `open` for new entries |
 | `claim` | The precise statement, with its quantitative commitment |
+| `stakes` | What changes if it holds — see below |
 | `evidence` | What published work motivates it, and what that work actually showed |
 | `falsifier` | The observation that would prove it wrong |
 | `test` | The experiment that would settle it |
