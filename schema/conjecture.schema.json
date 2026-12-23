@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://neuroconjectures.ai/schema/conjecture.schema.json",
   "title": "Neuroconjecture",
-  "description": "A falsifiable claim in neuroscience, tagged on five facets. Facet terms must exist in data/taxonomy.json; scripts/validate.py enforces that, which JSON Schema alone cannot.",
+  "description": "A testable claim in neuroscience, tagged on five facets. Facet terms must exist in data/taxonomy.json; scripts/validate.py enforces that, which JSON Schema alone cannot.",
   "type": "object",
   "required": ["id", "title", "card", "status", "claim", "stakes", "evidence", "falsifier", "test",
                "tractability", "domains", "regions", "species", "scales", "modalities", "refs"],

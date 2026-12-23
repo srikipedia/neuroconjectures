@@ -85,7 +85,7 @@
     { "id": "novel-method", "label": "A method that does not exist yet", "blurb": "The test cannot be run until someone builds the technique." }
   ],
   "statuses": [
-    { "id": "open", "label": "Open", "blurb": "Stated, falsifiable, no decisive test reported." },
+    { "id": "open", "label": "Open", "blurb": "Stated, testable, no decisive test reported." },
     { "id": "under-test", "label": "Under test", "blurb": "A lab has publicly registered or begun a decisive test." },
     { "id": "supported", "label": "Supported", "blurb": "A decisive test reported results consistent with the claim." },
     { "id": "refuted", "label": "Refuted", "blurb": "A decisive test reported results inconsistent with the claim." },

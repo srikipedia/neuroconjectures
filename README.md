@@ -1,6 +1,6 @@
 # Neuroconjectures
 
-An open catalog of **falsifiable claims in neuroscience**. Each entry states a claim, what changes
+An open catalog of **testable claims in neuroscience**. Each entry states a claim, what changes
 if it holds, the published evidence that motivates it, the result that would prove it wrong, and a
 concrete experiment that would settle it.
 

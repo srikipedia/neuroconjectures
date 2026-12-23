@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "updated": "2026-12-22",
-  "note": "Each entry is a falsifiable claim, not a question. 'stakes' says what changes if the claim holds. 'refs' are published work that motivates the claim; citing a paper does not mean its authors endorse the conjecture. Seed set drafted for review — every entry is expected to be rewritten, split or retired by domain experts before release.",
+  "note": "Each entry is a testable claim, not a question. 'stakes' says what changes if the claim holds. 'refs' are published work that motivates the claim; citing a paper does not mean its authors endorse the conjecture. Seed set drafted for review — every entry is expected to be rewritten, split or retired by domain experts before release.",
   "conjectures": [
     {
       "id": "NC-0001",
